@@ -4,6 +4,17 @@ Updated weekly, every Sunday. Newest entry on top.
 
 ---
 
+## Restart from Day 1 — 2027-01-01
+
+Both tracks start over today. Everything below this entry is from the 2026 run, kept for reference and no longer counted as progress. At the restart that run stood at C++ Day 11 and five DSA problems.
+
+At one day per day, the main track finishes 2027-06-26 and DSA finishes 2027-07-15.
+
+### Next starting point
+- Main: repo, environment audit and baseline levels. DSA: Contains Duplicate.
+
+---
+
 ## Day 11 — Inheritance, virtual functions & vtables — 2026-11-12
 
 **Phase:** 1 — Programming + CS + Math

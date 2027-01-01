@@ -1,8 +1,10 @@
-# DSA Schedule — Sep 16, 2026 → Mar 31, 2027
+# DSA Schedule — Jan 1, 2027 → Jul 15, 2027
+
+Restarted on Jan 1, 2027. Day labels are positions in the sequence, not weekdays: "Mon W1" is the first day (Fri, Jan 1).
 
 Folder column maps each week block to its solution folder under `dsa/`.
 
-## Weeks 1–2 (Sep 16–29): Arrays & Hashing — `01-arrays-hashing/`
+## Weeks 1–2 (Jan 1–14): Arrays & Hashing — `01-arrays-hashing/`
 
 | Day | Problem |
 |---|---|
@@ -21,7 +23,7 @@ Folder column maps each week block to its solution folder under `dsa/`.
 | Sat W2 | Timed: Product of Array Except Self (redo, aim faster) |
 | Sun W2 | Redo: Group Anagrams |
 
-## Weeks 3–4 (Sep 30–Oct 13): Two Pointers & Sliding Window — `02-two-pointers-sliding-window/`
+## Weeks 3–4 (Jan 15–28): Two Pointers & Sliding Window — `02-two-pointers-sliding-window/`
 
 | Day | Problem |
 |---|---|
@@ -40,7 +42,7 @@ Folder column maps each week block to its solution folder under `dsa/`.
 | Sat W4 | Timed: Minimum Window Substring |
 | Sun W4 | Redo: Longest Substring Without Repeating Characters |
 
-## Weeks 5–6 (Oct 14–27): Stacks & Binary Search — `03-stacks-binary-search/`
+## Weeks 5–6 (Jan 29–Feb 11): Stacks & Binary Search — `03-stacks-binary-search/`
 
 | Day | Problem |
 |---|---|
@@ -59,7 +61,7 @@ Folder column maps each week block to its solution folder under `dsa/`.
 | Sat W6 | Timed: Median of Two Sorted Arrays |
 | Sun W6 | Redo: Search in Rotated Sorted Array |
 
-## Weeks 7–8 (Oct 28–Nov 10): Linked Lists — `04-linked-lists/`
+## Weeks 7–8 (Feb 12–25): Linked Lists — `04-linked-lists/`
 
 | Day | Problem |
 |---|---|
@@ -78,7 +80,7 @@ Folder column maps each week block to its solution folder under `dsa/`.
 | Sat W8 | Timed: Reorder List (redo, aim < 25 min) |
 | Sun W8 | Redo: LRU Cache from scratch |
 
-## Weeks 9–10 (Nov 11–24): Trees I — `05-trees-1/`
+## Weeks 9–10 (Feb 26–Mar 11): Trees I — `05-trees-1/`
 
 | Day | Problem |
 |---|---|
@@ -97,7 +99,7 @@ Folder column maps each week block to its solution folder under `dsa/`.
 | Sat W10 | Timed: Kth Smallest Element in a BST |
 | Sun W10 | Redo: Binary Tree Level Order Traversal |
 
-## Weeks 11–12 (Nov 25–Dec 8): Trees II & Heaps — `06-trees-2-heaps/`
+## Weeks 11–12 (Mar 12–25): Trees II & Heaps — `06-trees-2-heaps/`
 
 | Day | Problem |
 |---|---|
@@ -116,7 +118,7 @@ Folder column maps each week block to its solution folder under `dsa/`.
 | Sat W12 | Timed: Kth Largest Element in a Stream |
 | Sun W12 | Catch-up / redo weakest problem from Weeks 9–12 |
 
-## Weeks 13–14 (Dec 9–22): Backtracking & Tries — `07-backtracking-tries/`
+## Weeks 13–14 (Mar 26–Apr 8): Backtracking & Tries — `07-backtracking-tries/`
 
 Holiday season — protect at least weekday slots even if weekends slip.
 
@@ -137,7 +139,7 @@ Holiday season — protect at least weekday slots even if weekends slip.
 | Sat W14 | Timed: Combination Sum II |
 | Sun W14 | Redo: Word Search |
 
-## Weeks 15–16 (Dec 23–Jan 5): Graphs I — `08-graphs-1/`
+## Weeks 15–16 (Apr 9–22): Graphs I — `08-graphs-1/`
 
 | Day | Problem |
 |---|---|
@@ -156,7 +158,7 @@ Holiday season — protect at least weekday slots even if weekends slip.
 | Sat W16 | Timed: Graph Valid Tree |
 | Sun W16 | Redo: Course Schedule |
 
-## Weeks 17–18 (Jan 6–19): Graphs II (Advanced) — `09-graphs-2-advanced/`
+## Weeks 17–18 (Apr 23–May 6): Graphs II (Advanced) — `09-graphs-2-advanced/`
 
 | Day | Problem |
 |---|---|
@@ -175,7 +177,7 @@ Holiday season — protect at least weekday slots even if weekends slip.
 | Sat W18 | Timed: mixed graph problem (pick one you haven't seen) |
 | Sun W18 | Full review of graph templates (BFS/DFS/Union-Find/Dijkstra) — write them from memory |
 
-## Weeks 19–20 (Jan 20–Feb 2): Dynamic Programming I (1D) — `10-dp-1d/`
+## Weeks 19–20 (May 7–20): Dynamic Programming I (1D) — `10-dp-1d/`
 
 | Day | Problem |
 |---|---|
@@ -194,7 +196,7 @@ Holiday season — protect at least weekday slots even if weekends slip.
 | Sat W20 | Timed: Coin Change (redo, faster) |
 | Sun W20 | Redo: Longest Palindromic Substring |
 
-## Weeks 21–22 (Feb 3–16): Dynamic Programming II (2D/Knapsack/Strings) — `11-dp-2d-knapsack-strings/`
+## Weeks 21–22 (May 21–Jun 3): Dynamic Programming II (2D/Knapsack/Strings) — `11-dp-2d-knapsack-strings/`
 
 | Day | Problem |
 |---|---|
@@ -213,7 +215,7 @@ Holiday season — protect at least weekday slots even if weekends slip.
 | Sat W22 | Timed: Burst Balloons |
 | Sun W22 | Full DP review — recite the 5 recurrence patterns you've used, no notes |
 
-## Weeks 23–24 (Feb 17–Mar 2): Greedy, Intervals, Bit Manipulation — `12-greedy-intervals-bits/`
+## Weeks 23–24 (Jun 4–17): Greedy, Intervals, Bit Manipulation — `12-greedy-intervals-bits/`
 
 | Day | Problem |
 |---|---|
@@ -232,7 +234,7 @@ Holiday season — protect at least weekday slots even if weekends slip.
 | Sat W24 | Timed: Reverse Bits |
 | Sun W24 | Catch-up / weakest problem from Weeks 23–24 |
 
-## Weeks 25–26 (Mar 3–16): OOD/System-Design-Lite + Company-Specific — `13-ood-system-design-lite/`
+## Weeks 25–26 (Jun 18–Jul 1): OOD/System-Design-Lite + Company-Specific — `13-ood-system-design-lite/`
 
 | Day | Problem |
 |---|---|
@@ -247,7 +249,7 @@ Holiday season — protect at least weekday slots even if weekends slip.
 | Sat W26 | Timed: hardest problem from that company list |
 | Sun W26 | Redo your single weakest problem from the whole plan so far |
 
-## Weeks 27–28 (Mar 17–31): Mock Interviews & Final Review — `14-mock-interviews-final-review/`
+## Weeks 27–28 (Jul 2–15): Mock Interviews & Final Review — `14-mock-interviews-final-review/`
 
 Stop learning new patterns.
 

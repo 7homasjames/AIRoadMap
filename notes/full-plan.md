@@ -2,7 +2,7 @@
 
 Reference doc. High-level phase objectives and dates live in the root [README.md](../README.md); this file holds the topic lists and study approach per phase.
 
-## Phase 0 — Setup & Baseline (Sep 15–20)
+## Phase 0 — Setup & Baseline (Jan 1–2)
 
 Setup checklist: [`notes/day1-setup-checklist.md`](day1-setup-checklist.md).
 
@@ -15,7 +15,7 @@ Study format for every concept (also captured in `notes/concept-template.md`):
 6. Can I explain it without memorizing?
 7. Where is it used in a real system?
 
-## Phase 1 — Programming, CS, Math (Sep 21 – Oct 25)
+## Phase 1 — Programming, CS, Math (Jan 3–Feb 17)
 
 **Programming/CS priority 1:** Python, C++, OOP, data structures, algorithms, Git, Linux/Bash, debugging, testing, memory management, processes/threads, concurrency, networking (HTTP/TCP-IP), databases, SQL, MongoDB data modeling.
 
@@ -31,7 +31,7 @@ Approach: don't re-do basic Python drills — you already use it professionally.
 
 Target questions by end of phase: why does gradient descent work; why matrix multiplication is everywhere in NNs; why the gradient is a vector; why cross-entropy works for classification; what an eigenvector represents geometrically.
 
-## Phase 2 — Classical ML (Oct 26 – Nov 22)
+## Phase 2 — Classical ML (Feb 18–Mar 10)
 
 **Foundations:** supervised vs unsupervised, train/val/test, loss functions, optimization, overfitting/underfitting, bias/variance, data leakage, feature engineering/selection, cross-validation, model evaluation.
 
@@ -43,7 +43,7 @@ Per-algorithm checklist: problem it solves → mathematical objective → assump
 
 → **Project 3:** full ML pipeline (raw data → cleaning → EDA → baseline → feature engineering → multiple models → evaluation → error analysis → interpretation → FastAPI endpoint → Docker → README).
 
-## Phase 3 — Deep Learning + PyTorch (Nov 23 – Dec 20)
+## Phase 3 — Deep Learning + PyTorch (Mar 11–31)
 
 **Core NNs:** perceptron, architecture, forward prop, activations, loss functions, backprop, chain rule, optimizers, regularization, dropout, batch norm, training loops, tensors, autograd.
 
@@ -57,7 +57,7 @@ Per-algorithm checklist: problem it solves → mathematical objective → assump
 
 Don't need to master all of CV before transformers — goal is understanding how NNs represent info, compute predictions, calculate error, update params.
 
-## Phase 4 — Transformers + LLMs (Dec 21 – Jan 31)
+## Phase 4 — Transformers + LLMs (Apr 1–May 5)
 
 **Transformers (study in order):** tokenization, embeddings, positional encoding, Q/K/V, self-attention, scaled dot-product attention, multi-head attention, feed-forward networks, residual connections, layer norm, encoder, decoder, causal masking, training objective.
 
@@ -74,7 +74,7 @@ Target questions: what happens when a token enters a transformer; what Q/K/V mea
 
 → **Project 7:** fine-tune a small open model (LoRA/QLoRA) — baseline, fine-tune, evaluate before/after, analyze failures, document limitations. The point: problem → baseline → change → measured effect → understood trade-offs.
 
-## Phase 5 — RAG, Agents, AI Backend (Feb 1–28)
+## Phase 5 — RAG, Agents, AI Backend (May 6–26)
 
 You already have professional exposure here (FastAPI, MongoDB, RAG, Pinecone, voicebots, LangGraph, multi-agent, tool calling). This phase is about **depth, reliability, evaluation** — not learning framework names.
 
@@ -88,7 +88,7 @@ Judgment call to develop: when to use a plain function vs deterministic workflow
 
 → **Project 9:** reliable agent system — explicit state, tool schemas, validation, retry handling, human approval for risky actions, logging/tracing, eval cases, failure recovery.
 
-## Phase 6 — Backend, Distributed Systems, MLOps, Deployment (Mar 1–31)
+## Phase 6 — Backend, Distributed Systems, MLOps, Deployment (May 27–Jun 26)
 
 Learn engineering principles, apply to AI systems — not "learn 50 infra technologies."
 

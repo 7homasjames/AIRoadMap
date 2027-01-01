@@ -150,7 +150,7 @@
       <div class="head"><span class="eyebrow">Main track · ${hm(minutes(rows))}</span>${kindChip(d.kind)}${phaseChip(d.phase)}</div>
       <div><div class="muted" style="font-size:13.5px;margin-bottom:4px">${esc(week.title)} · day ${d.n} of ${main.days.length}</div><h2>${esc(d.title)}</h2></div>
       ${done ? `<div class="banner ok">✓ Done ${fmt(d.date, { month: "long", day: "numeric" })}${d.status === "uncommitted" ? " — not committed yet" : ""}</div>` : ""}
-      ${checklist("ck-" + d.id, rows, done)}
+      ${checklist(`ck-${main.start}-${d.id}`, rows, done)}
       ${done ? `<div class="done-when">Evidence:<div class="files">${d.files.map(ghLink).join("")}</div></div>`
              : `<div class="done-when">Done when this is committed — the day ticks off on the next build:${d.evidence.map((e) => copyLine(evidenceText(e))).join("")}</div>`}
       ${banner}
@@ -168,7 +168,7 @@
         <div class="meta" style="margin-top:6px">${it.diff ? `<span class="diff ${it.diff}">${DIFF[it.diff]}</span>` : ""}${it.note ? `<span>${esc(it.note)}</span>` : ""}</div></div>
       ${done ? `<div class="banner ok">✓ Done ${fmt(it.date, { month: "long", day: "numeric" })}</div>` : ""}
       ${it.url ? `<div class="actions"><a class="btn primary" href="${it.url}" target="_blank" rel="noopener">Open on LeetCode ↗</a>${it.alt ? `<a class="btn" href="${it.alt}" target="_blank" rel="noopener">Free on NeetCode ↗</a>` : ""}</div>` : ""}
-      ${checklist("ck-" + it.id, rows, done)}
+      ${checklist(`ck-${main.start}-${it.id}`, rows, done)}
       ${done ? `<div class="done-when">Evidence:<div class="files">${it.files.map(ghLink).join("")}</div></div>`
              : `<div class="done-when">Done when this is committed:${copyLine(it.expected)}${it.slug ? `Scaffold it:${copyLine(notebookCmd(it))}` : ""}</div>`}
     </article>`;

@@ -2,7 +2,8 @@
 Build the roadmap website from the repo.
 
 Reads plan/roadmap.yml (main track) and plan/dsa.yml (DSA track), checks which
-days' evidence files exist in the repo, takes completion dates from git history,
+days' evidence was added or edited since the plan's `start` date, takes completion
+dates from git history,
 projects dates for everything still ahead, and writes site/data.js. Open
 site/index.html in a browser afterwards — no server needed.
 
@@ -35,31 +36,34 @@ def git(*args):
     ).stdout
 
 
-def repo_state():
-    """Tracked + untracked (non-ignored) files, and the date each file was first committed."""
+def repo_state(start):
+    """Tracked files, files with uncommitted changes (new or edited), and the date of
+    each file's first add/edit commit on or after `start`. Pure renames don't count."""
     tracked = set(git("ls-files").splitlines())
-    untracked = set(git("ls-files", "--others", "--exclude-standard").splitlines())
-    added = {}
+    pending = set(git("ls-files", "--others", "--exclude-standard").splitlines())
+    pending |= set(git("diff", "HEAD", "--name-only", "--diff-filter=AM", "-M").splitlines())
+    touched = {}
     date = None
-    # newest first, so later lines overwrite with older dates → first-added date wins
-    for line in git("log", "--diff-filter=A", "--name-only", "--format=@@%ad", "--date=short").splitlines():
+    # newest first, so later lines overwrite with older dates → first qualifying date wins
+    for line in git("log", "-M", "--diff-filter=AM", "--name-only", "--format=@@%ad", "--date=short").splitlines():
         if line.startswith("@@"):
             date = line[2:]
-        elif line:
-            added[line] = date
-    return tracked, untracked, added
+        elif line and date >= start:
+            touched[line] = date
+    return tracked, pending, touched
 
 
-def text_added_date(path, text):
-    """Date of the oldest commit that introduced `text` into `path` (git pickaxe)."""
-    out = git("log", "-S", text, "--format=%ad", "--date=short", "--", path).split()
+def text_added_date(path, text, start):
+    """Date of the oldest commit since `start` that introduced `text` into `path` (git pickaxe)."""
+    out = [d for d in git("log", "-S", text, "--format=%ad", "--date=short", "--", path).split() if d >= start]
     return out[-1] if out else None
 
 
 class Evidence:
-    def __init__(self):
-        self.tracked, self.untracked, self.added = repo_state()
-        self.files = sorted(f for f in self.tracked | self.untracked if not f.endswith(".gitkeep"))
+    def __init__(self, start):
+        self.start = start
+        self.tracked, self.pending, self.touched = repo_state(start)
+        self.files = sorted(f for f in self.tracked | self.pending if not f.endswith(".gitkeep"))
         self.today = dt.date.today().isoformat()
 
     def check(self, patterns):
@@ -70,18 +74,22 @@ class Evidence:
             if "::" in pat:
                 path, text = pat.split("::", 1)
                 p = ROOT / path
-                if p.is_file() and text in p.read_text(encoding="utf-8", errors="ignore"):
-                    committed = path in self.tracked and text_added_date(path, text)
+                now = p.read_text(encoding="utf-8", errors="ignore").count(text) if p.is_file() else 0
+                if now:
+                    committed = path in self.tracked and text_added_date(path, text, self.start)
                     if committed:
                         return "done", committed, [path]
-                    return "uncommitted", self.today, [path]
+                    before = git("show", f"HEAD:{path}").count(text) if path in self.tracked else 0
+                    if now > before:
+                        return "uncommitted", self.today, [path]
                 continue
             hits = [f for f in self.files if fnmatch.fnmatchcase(f, pat)]
-            if hits:
-                dates = [self.added[f] for f in hits if f in self.added]
-                if dates:
-                    return "done", min(dates), hits
-                return "uncommitted", self.today, hits
+            done = [f for f in hits if f in self.touched]
+            if done:
+                return "done", min(self.touched[f] for f in done), done
+            pending = [f for f in hits if f in self.pending]
+            if pending:
+                return "uncommitted", self.today, pending
         return "todo", None, []
 
 
@@ -255,7 +263,8 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
 
     today = dt.date.today()
-    ev = Evidence()
+    plan = yaml.safe_load((ROOT / "plan" / "roadmap.yml").read_text(encoding="utf-8"))
+    ev = Evidence(str(plan["start"]))
     data = {
         "generated": dt.datetime.now().isoformat(timespec="minutes"),
         "today": today.isoformat(),

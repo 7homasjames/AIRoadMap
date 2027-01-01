@@ -8,7 +8,7 @@ Build the ability to understand, implement, evaluate, and deploy AI systems — 
 
 ## Timeline
 
-September 2026 → March 2027 (28 weeks)
+January 1 → July 15, 2027 (28 weeks). The main track ends Jun 26.
 
 ## Learning Philosophy
 
@@ -33,10 +33,10 @@ python site/build.py --open     # rebuild from the repo and open the site
 python site/build.py --today    # or just print today's plan in the terminal
 ```
 
-Three views: **Today** (the main-track day, the DSA problem with its LeetCode link, and the revisit queue), **Calendar** (every day from today to May 9, 2027 — click a day, then open its full time-boxed plan) and **DSA** (a NeetCode-style pattern roadmap).
+Three views: **Today** (the main-track day, the DSA problem with its LeetCode link, and the revisit queue), **Calendar** (every day from today to Jul 17, 2027 — click a day, then open its full time-boxed plan) and **DSA** (a NeetCode-style pattern roadmap).
 
 - The plan lives in [`plan/roadmap.yml`](plan/roadmap.yml) (main track) and [`plan/dsa.yml`](plan/dsa.yml) (DSA). Edit those to change the plan.
-- **A day ticks off when its evidence file is in the repo.** Each day lists its evidence, e.g. `01-programming/cpp/day8-*` or `dsa/01-arrays-hashing/two-sum.ipynb`. Review days look for a heading such as `Review 02` in `PROGRESS.md`.
+- **A day ticks off when its evidence file is in the repo.** Each day lists its evidence, e.g. `01-programming/cpp/day8-*` or `dsa/01-arrays-hashing/two-sum.ipynb`. Review days look for a heading such as `Review 02` in `PROGRESS.md`. Only work added or edited on or after `start` in `plan/roadmap.yml` counts.
 - The schedule follows the order of the days, not fixed dates. Today is always the first unfinished day, so a missed day pushes the projected dates back without breaking the plan.
 
 ## Daily structure
@@ -44,7 +44,7 @@ Three views: **Today** (the main-track day, the DSA problem with its LeetCode li
 Two parallel tracks, every day:
 
 - **2 hours — main roadmap track.** Follows the phases below, sequenced through `notes/full-plan.md`.
-- **1 hour — DSA track.** A fixed, problem-by-problem interview-prep schedule running independently Sep 16, 2026 → Mar 31, 2027, regardless of which phase the main track is in. See [`dsa/README.md`](dsa/README.md) and [`dsa/SCHEDULE.md`](dsa/SCHEDULE.md).
+- **1 hour — DSA track.** A fixed, problem-by-problem interview-prep schedule running independently Jan 1 → Jul 15, 2027, regardless of which phase the main track is in. See [`dsa/README.md`](dsa/README.md) and [`dsa/SCHEDULE.md`](dsa/SCHEDULE.md).
 
 ## Progress Levels
 
@@ -54,21 +54,21 @@ Two parallel tracks, every day:
 - [ ] Level 3 — Can implement, explain, and debug
 - [ ] Level 4 — Can optimize, critique, or extend
 
-Target profile by March 2027: **Level 3** on core programming/math/ML/DL/transformers/backend/RAG/agents; **Level 2–3** on distributed systems/MLOps/cloud; **Level 1–2** on advanced CUDA/distributed training.
+Target profile by July 2027: **Level 3** on core programming/math/ML/DL/transformers/backend/RAG/agents; **Level 2–3** on distributed systems/MLOps/cloud; **Level 1–2** on advanced CUDA/distributed training.
 
 ## Phases
 
-Re-baselined on 2026-10-26: the remaining days now run from that date, one per day.
+Restarted from Day 1 on 2027-01-01, one study day per calendar day.
 
 | Phase | Dates | Objective | Folder(s) |
 |---|---|---|---|
-| 0. Setup & baseline | Sep 15–20 | Environment, repo, baseline assessment | — |
-| 1. Programming + CS + Math | Sep 21–Nov 30 | Foundations beneath existing AI work | `01-programming`, `02-computer-science`, `03-mathematics` |
-| 2. Classical ML + Scientific Python | Dec 1–Dec 21 | How learning algorithms work | `04-machine-learning` |
-| 3. Deep Learning + PyTorch | Dec 22–Jan 11 | Implement and train neural networks | `05-deep-learning`, `06-computer-vision` |
-| 4. Transformers + LLMs | Jan 12–Feb 15 | Understand modern LLMs from the inside | `07-transformers`, `08-llms` |
-| 5. RAG + Agents + AI Backend | Feb 16–Mar 8 | Reliable, evaluated AI applications | `09-rag`, `10-agents`, `11-backend` |
-| 6. Systems + Deployment + Specialization | Mar 9–Apr 8 | Engineering depth + portfolio | `12-distributed-systems`, `13-mlops`, `14-system-design` |
+| 0. Setup & baseline | Jan 1–2 | Environment, repo, baseline assessment | — |
+| 1. Programming + CS + Math | Jan 3–Feb 17 | Foundations beneath existing AI work | `01-programming`, `02-computer-science`, `03-mathematics` |
+| 2. Classical ML + Scientific Python | Feb 18–Mar 10 | How learning algorithms work | `04-machine-learning` |
+| 3. Deep Learning + PyTorch | Mar 11–31 | Implement and train neural networks | `05-deep-learning`, `06-computer-vision` |
+| 4. Transformers + LLMs | Apr 1–May 5 | Understand modern LLMs from the inside | `07-transformers`, `08-llms` |
+| 5. RAG + Agents + AI Backend | May 6–26 | Reliable, evaluated AI applications | `09-rag`, `10-agents`, `11-backend` |
+| 6. Systems + Deployment + Specialization | May 27–Jun 26 | Engineering depth + portfolio | `12-distributed-systems`, `13-mlops`, `14-system-design` |
 
 Full phase-by-phase topic breakdown lives in [`notes/full-plan.md`](notes/full-plan.md).
 
