@@ -8,7 +8,7 @@ One file to revise the first ten C++ days. Each day has **the one idea**, a **la
 
 | Day | Topic | Lesson | Code |
 |---|---|---|---|
-| 0 | Compilation model, stack vs heap | [01-compilation-and-memory.md](01-compilation-and-memory.md) | [stack_vs_heap.cpp](stack_vs_heap.cpp) |
+| 0 | Compilation model, stack vs heap | [01-compilation-and-memory.md](01-compilation-and-memory.md) | [01-memory-model.cpp](01-memory-model.cpp), [stack_vs_heap.cpp](stack_vs_heap.cpp) |
 | 1 | Reading assembly | [day1-reading-assembly.md](day1-reading-assembly.md) | [day1.cpp](day1.cpp), [day1.s](day1.s) |
 | 2 | Stack, heap, pointers, references | [day2-stack-heap-pointers-references.md](day2-stack-heap-pointers-references.md) | [day2.cpp](day2.cpp) |
 | 3 | Stack frames, lifetime, dangling pointers | [lesson](day3-lesson-functions-stack-frames-lifetime.md), [revision](day3-stack-frames-dangling-pointers.md) | [day3.cpp](day3.cpp) |

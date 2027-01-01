@@ -1,88 +1,212 @@
-# Concept: Compilation Model, Stack, and Heap
+# Compilation Model, Stack & Heap
+
+Phase 1 · C++ Foundations · Day 5 of 177 · Revised 2027-01-01
+
+**Code:** [`01-memory-model.cpp`](01-memory-model.cpp) (frames, pointer vs object) · [`stack_vs_heap.cpp`](stack_vs_heap.cpp) (leak, and the `unique_ptr` fix)
+
+> **The one idea:** C++ is translated into machine instructions *before* it runs, and every object it creates has a *lifetime*. A local's lifetime is tied to its scope, so it ends automatically. A `new` object's lifetime is tied to nothing, so your code has to end it.
+
+---
+
+## Revise in 10 minutes: rebuild it from scratch
+
+Cover the answers. Each question follows from the one before it.
+
+<details>
+<summary><b>1.</b> You write <code>int x = 10;</code>. Why can't the processor run that directly?</summary>
+
+It only executes machine instructions: move this value there, add these, jump here. `int`, `main()` and `return` are C++ ideas. Something has to translate them, and that is **compilation**.
+</details>
+
+<details>
+<summary><b>2.</b> What are the stages between <code>main.cpp</code> and an executable?</summary>
+
+**Preprocess** (expand `#include` and macros) → **compile** (check and optimise the C++, produce assembly) → **assemble** (machine code in an object file) → **link** (join object files and libraries into an executable).
+
+These are logical stages. A compiler may go straight to object code without writing an assembly file.
+</details>
+
+<details>
+<summary><b>3.</b> The program is running and a function is called. Where do its locals go?</summary>
+
+Typically into a **stack frame**: a temporary workspace for that one call. Call the function three times recursively and you get three frames, each with its own copy of the locals.
+</details>
+
+<details>
+<summary><b>4.</b> What happens to those locals when the function returns?</summary>
+
+Their lifetimes end and they are destroyed, in reverse order of creation. The frame's space is then free for the next call. Nothing moves to the heap.
+</details>
+
+<details>
+<summary><b>5.</b> So what if an object has to outlive the function that made it?</summary>
+
+A plain local can't do that. `new` creates an object on the **heap**, whose lifetime isn't tied to any scope. (Returning by *value* also works and is usually better. It hands the caller its own object.)
+</details>
+
+<details>
+<summary><b>6.</b> In <code>int* p = new int(10);</code>, how many objects are there, and where?</summary>
+
+**Two.** `p` is a local pointer variable, typically in the stack frame. The `int` holding 10 is on the heap. `p` only stores its address.
+</details>
+
+<details>
+<summary><b>7.</b> Then what exactly does <code>delete p;</code> delete?</summary>
+
+The **object `p` points to**, not `p`. The heap `int`'s lifetime ends and its memory is released. `p` still exists until its own scope ends, but the address in it is no longer usable.
+</details>
+
+<details>
+<summary><b>8.</b> What goes wrong if the object and the pointer don't end together?</summary>
+
+- **Pointer gone, object still there:** nobody can `delete` it any more. That's a **leak**.
+- **Object gone, pointer still there:** a **dangling pointer**. Using it is undefined behaviour.
+
+Two ways to get a dangling pointer: use `p` after `delete p`, or return the address of a local.
+</details>
+
+<details>
+<summary><b>9.</b> What would fix both at once?</summary>
+
+Tie the heap object's lifetime to a local that deletes it automatically when its scope ends. That's **RAII**, and `std::unique_ptr` is the standard tool for it.
+</details>
+
+---
 
 ## 1. What is it?
 
-**Compilation**: C++ source code is translated into native machine code *before* it runs (unlike Python, which an interpreter reads and executes line by line). The pipeline is: preprocessing → compiling → assembling → linking → an executable binary.
-
-**Stack**: a region of memory that grows/shrinks automatically as functions are called and return. Fast, fixed-size, automatically managed.
-
-**Heap**: a region of memory you explicitly request (`new`) and must explicitly release (`delete`). Slower, size only limited by available memory, manually managed.
+- **Compilation:** translating source code into machine instructions ahead of time.
+- **Stack:** memory used for function calls. Each call gets a frame, released when it returns.
+- **Heap:** memory for objects created with `new`, which live until `delete`.
+- **Lifetime:** the period during which an object exists and may be used.
 
 ## 2. Why does it exist?
 
-Compilation exists because translating to machine code once (ahead of time) is far faster at runtime than re-interpreting source on every execution — the cost is paid once, at build time, not on every run. This is *why* C++ is used where raw performance matters (systems, games, ML infrastructure, CUDA kernels) and Python usually isn't.
-
-The stack/heap split exists because not all data has the same lifetime requirements. A local variable inside a function should vanish automatically when the function returns (stack) — but sometimes you need data that outlives the function that created it, or whose size isn't known until runtime (heap).
+- **Compilation:** translating once, before running, lets the optimiser do its work up front, and nothing has to be interpreted while the program runs.
+- **Two kinds of memory:** most data is needed only while a function runs, so automatic cleanup is ideal. Some data must outlive its creator, or has a size known only at run time.
 
 ## 3. What problem does it solve?
 
-Compilation solves: "how do we get maximum runtime performance from code that's still human-readable?" — you pay the translation cost once, not on every execution.
-
-Stack/heap separation solves: "how do we get automatic, zero-overhead memory cleanup for the common case (local variables), while still allowing explicit control when we genuinely need data to outlive its creating scope?"
-
-Coming from Python, this is invisible — Python's garbage collector handles *all* memory the same way, at a real runtime cost, and you never think about where a value physically lives. C++ makes you choose, and that choice has real performance and correctness consequences.
+Running human-readable code at full machine speed, with free cleanup in the common case and direct control over lifetime when you need it.
 
 ## 4. How does it work?
 
-**Compilation pipeline** (roughly):
-1. **Preprocessor**: handles `#include`, `#define` — pure text substitution before real compilation starts.
-2. **Compiler**: translates C++ source into assembly/object code (`.o` files), checking types and syntax.
-3. **Linker**: combines object files + libraries into a single executable, resolving references between them (e.g. a function declared in one file, defined in another).
+### The pipeline
 
-**Stack**:
-- Every function call pushes a "stack frame" containing its local variables.
-- When the function returns, the frame is popped — all its local variables are destroyed automatically, instantly.
-- Fixed, small size (a few MB typically) — deep recursion or huge local arrays cause a **stack overflow**.
+| Stage | Command | What it does |
+|---|---|---|
+| Preprocess | `g++ -E` | Pastes in headers, expands macros |
+| Compile | `g++ -S` | C++ → assembly |
+| Assemble | `g++ -c` | → machine code (`.o`), references to other files unresolved |
+| Link | `g++ file.o` | Resolves those references, adds libraries → executable |
 
-**Heap**:
-- `new T` allocates memory for a `T` on the heap and returns a pointer to it. This memory persists until you explicitly call `delete` on it.
-- Forgetting to `delete` = a **memory leak** (the memory is never reclaimed for the program's lifetime).
-- Calling `delete` twice, or using memory after deleting it = **undefined behavior** (this is the class of bug Python's garbage collector makes structurally impossible, at the cost of GC overhead).
+### Pointer versus object
+
+```
+ Stack frame                          Heap
+┌──────────────────────┐             ┌──────────────────────┐
+│ p  (at 0x1c64bffc48) │             │ object               │
+│ holds 0x1e5dc951260 ─┼───────────> │ at 0x1e5dc951260     │
+└──────────────────────┘             └──────────────────────┘
+ goes away when the scope ends        goes away at `delete p`
+```
+
+Those are real addresses from one run. They change each time.
+
+### Two corrections worth remembering
+
+- **"Python's garbage collector handles all memory the same way" is wrong.** CPython mainly uses *reference counting*: an object is normally freed when its last reference goes. A separate cyclic collector handles objects that refer to each other. The real difference is who manages lifetimes: Python does it for you, and C++ gives you control.
+- **"Locals live on the stack" is the usual case, not a guarantee.** The C++ standard defines *lifetime* and *storage duration*. The compiler decides where a value physically goes, and it may use a register or remove the variable. Section 7 shows that happening.
 
 ## 5. Mathematical foundation
 
-N/A — this is a systems concept, not a mathematical one. The relevant "law" is closer to an engineering trade-off: stack access is O(1) push/pop with zero bookkeeping overhead; heap allocation requires the allocator to search for free space and track it, so it is slower and has bookkeeping cost per allocation.
+N/A. The relevant reasoning is about cost: reserving a frame is one subtraction on the stack pointer, however many locals there are. A heap allocation has to find and track a free block.
 
 ## 6. Minimal implementation
 
-See [`stack_vs_heap.cpp`](stack_vs_heap.cpp) — demonstrates a stack variable being destroyed automatically at scope exit, a heap variable that must be explicitly freed, a deliberate (then fixed) memory leak, and a dangling-pointer bug shown safely.
+[`01-memory-model.cpp`](01-memory-model.cpp), compiled with `-std=c++17 -Wall -Wextra -pedantic`, no warnings. What it showed:
 
-## 7. Example
+| Experiment | Result |
+|---|---|
+| `&local` at recursion depth 1, 2, 3 | `…fc6c`, `…fc2c`, `…fbec`: a separate variable per call, 64 bytes apart, going **down** |
+| Two locals, `x` then `y` | `y` destroyed first, then `x`, before `main` continues |
+| `&p` versus `p` | Two very different addresses: the pointer and the object are in different regions |
+| After `delete p` | Object destroyed, but `p` could still be set to `nullptr` |
+| Object made with `new` and returned | Still alive after its creator returned |
 
-```cpp
-void stackExample() {
-    int x = 5;       // lives on the stack
-}                     // x is destroyed here, automatically, no code needed
+## 7. Example: watching the stages
 
-void heapExample() {
-    int* p = new int(5);  // lives on the heap; p (the pointer) lives on the stack
-    delete p;              // must be explicit — nothing does this for you
-}
+Measured with GCC 16.1 (MinGW-w64):
+
+| | `int main() { int x = 10; return 0; }` | `01-memory-model.cpp` |
+|---|---|---|
+| Source | 4 lines | 76 lines |
+| After preprocessing | 8 lines | **35,784 lines** |
+| Assembly | 23 lines | 701 lines |
+| Object file | 768 bytes | 7,991 bytes |
+| Executable | 60,473 bytes | 67,143 bytes |
+
+`#include <iostream>` accounts for nearly all of those 35,784 lines. The small program's executable is far bigger than its object file because linking adds startup and library code.
+
+**Where did `x` go?** The same 4-line program, unoptimised and optimised:
+
+```asm
+; -O0                                 ; -O2
+mov  DWORD PTR -4[rbp], 10            ; (no trace of x)
+mov  eax, 0                           xor  eax, eax
+```
+
+At `-O0`, `x` has a slot in the frame. At `-O2` nothing uses it, so it has no storage at all.
+
+**Returning a local's address.** GCC catches the simple case:
+
+```
+warning: address of local variable 'local' returned [-Wreturn-local-addr]
 ```
 
 ## 8. Trade-offs and limitations
 
-- Stack: fast, automatic, but limited size and lifetime tied strictly to scope — can't return a pointer to a stack-local variable (it's destroyed the moment the function returns).
-- Heap: flexible lifetime and size, but every allocation must be paired with exactly one deallocation — manual bookkeeping is the source of most classic C++ bugs (leaks, double-frees, use-after-free). Modern C++ largely solves this with RAII / smart pointers (`unique_ptr`, `shared_ptr`) — a later topic, but the reason they exist only makes sense once you understand *why* manual `new`/`delete` is dangerous.
+| | Stack | Heap |
+|---|---|---|
+| Cleanup | Automatic, at the end of scope | Yours, exactly once |
+| Cost to allocate | Almost nothing | Allocator has to find and track a block |
+| Size | Small (typically 1–8 MB) | Limited by available memory |
+| Lifetime | Tied to scope | Until `delete` |
+| Typical bug | Stack overflow, returning a local's address | Leak, double delete, use after free |
+
+Default to locals and return by value. Use the heap when lifetime or size demands it, and then through a smart pointer.
 
 ## 9. Where is it used?
 
-- Every C++ program, implicitly, for every variable.
-- GPU/CUDA programming (Phase 6): explicit memory management (`cudaMalloc`/`cudaFree`) is the *exact same pattern* as heap allocation, just on a different device — understanding this now pays off directly later.
-- Performance-critical ML infrastructure (inference engines, custom kernels) is written in C++ specifically to control memory layout and avoid GC pauses.
+- **`std::vector` and `std::string`:** the object itself can be a local, while its elements are usually on the heap.
+- **CUDA (Phase 6):** `cudaMalloc` / `cudaFree` is the same manual pairing, on the GPU.
+- **Inference engines:** they control allocation closely, because allocating inside hot loops is slow.
 
 ## 10. My explanation
 
-*(Written by Claude at my request on 2026-10-27, not yet from my own recall. Rewrite this in my own words at the next review.)*
+*(Write this yourself, without looking. Cover: why compilation happens, what a stack frame represents, pointer vs object, why heap objects need lifetime management, and what a dangling pointer is.)*
 
-C++ has no garbage collector, so nothing watches heap memory to see when it's no longer used. The stack cleans itself up because a function's frame is popped when it returns. Memory from `new` isn't tied to any scope, though, so the program has no way to know when you're finished with it. That's why you have to say so with `delete`.
+**What confused me:**
 
-Forget the `delete` and the memory stays reserved until the program exits. That's a leak. One leak is harmless, but a leak inside a loop or a long-running server keeps growing. Get it wrong the other way and you have a worse bug. Deleting twice, or using the pointer after deleting it (a dangling pointer), is undefined behaviour. It may work, crash, or quietly corrupt other data. Smart pointers (`unique_ptr`) fix this by tying the `delete` to a scope, so it happens automatically.
+**My own example:**
 
 ## 11. Progress level
 
 - [ ] 0 — Unfamiliar
-- [ ] 1 — Familiar
+- [x] 1 — Familiar *(the lesson's suggested level until section 10 can be written from memory)*
 - [ ] 2 — Working knowledge
 - [ ] 3 — Deep understanding
 - [ ] 4 — Advanced
+
+---
+
+## Completion checklist
+
+- [x] Each build stage run and measured
+- [x] Stack frames, pointer vs object, and destruction order shown in code
+- [ ] The 9 questions above answered without looking
+- [ ] Section 10 in your own words
+
+## Next milestone
+
+Pointers, references, RAII and smart pointers: the tools that handle question 9 for you.

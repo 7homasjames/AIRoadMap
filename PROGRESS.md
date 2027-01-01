@@ -4,6 +4,30 @@ Updated weekly, every Sunday. Newest entry on top.
 
 ---
 
+## Compilation model, stack & heap — 2027-01-01
+
+**Phase:** 1 — Programming + CS + Math
+
+### Topics touched
+- The build pipeline, stack frames, heap objects, a pointer versus the object it points to, leaks and dangling pointers.
+- Two corrections to my old note: CPython mainly uses reference counting (plus a cyclic collector), and C++ doesn't guarantee that a local is physically on the stack.
+
+### Engineering
+- `01-memory-model.cpp`: one frame per call (64 bytes apart in this run), locals destroyed in reverse order, `&p` versus `p`, and a heap object outliving the function that made it. No warnings with `-Wall -Wextra -pedantic`.
+- Measured the build stages: 76 lines of source become 35,784 after preprocessing. At `-O2` an unused local has no storage at all.
+- Code and notes were written by Claude at my request, from the lesson I worked through. Section 10 is still mine to write.
+
+### Level
+- C++ memory model: 1 (Familiar), until I can explain it without notes.
+
+### Evidence
+- `01-programming/cpp/days-01-10/01-compilation-and-memory.md`, `01-programming/cpp/days-01-10/01-memory-model.cpp`
+
+### Next starting point
+- Setup and linear algebra days are still open in the plan. Next C++ topic: reading assembly.
+
+---
+
 ## Restart from Day 1 — 2027-01-01
 
 Both tracks start over today. Everything below this entry is from the 2026 run, kept for reference and no longer counted as progress. At the restart that run stood at C++ Day 11 and five DSA problems.
